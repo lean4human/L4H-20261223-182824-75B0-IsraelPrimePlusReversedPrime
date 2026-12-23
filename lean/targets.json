@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "42037979920de1c3d8d41f9cb148ea172e61176896f32485dd2c2e92822d7a15",
-      "source": {
-        "revision": "612f49415f9ed76352f870faff97fc154ff53e43",
-        "path": "README.md",
-        "sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Robert Israel, OEIS A391563, revision forty eight, lines five and six, positivity from twelve onwards.",
-        "prior_credit": "Robert Israel posed the conjecture in A391563 and gave a least prime version in A393460. The Open Math Agents contributions by azmiozgen and Lenqth state these questions. PhantasticUniverse checked a finite range following the split by gblacher2. The parity split by survexman still depends on further results."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nIs $a(n)\\ge 1$ for every integer $n\\ge12$? Equivalently, must there be primes $p$ and $r$ with\n$$n=p+R(r)?$$\nFor example, $15=2+R(31)$ and $22=11+R(11)$.",
@@ -35,7 +23,43 @@
           "title": "从十二起的每个整数都能写成一个素数与一个反写素数之和吗？",
           "value": "猜想问十一是否为最后一个无法表示的正整数。它涉及数表之外所有更大的整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The threshold includes twelve. A positive count is equivalent to existence of a pair. For each such pair there is a prime whose reversal gives its second summand. The two primes can be equal.",
+        "correspondence": {
+          "conclusion": "A prime and a reversed prime sum to that integer.",
+          "correspondence": "Natural numbers cover all positive inputs. Nat.digits lists decimal digits in increasing order of place value. Reversing this list and applying Nat.ofDigits in the same base gives the required reversal. A prime cannot end in zero. The threshold includes twelve. A positive count is equivalent to existence of a pair. For each such pair there is a prime whose reversal gives its second summand. The two primes can be equal.",
+          "definitions": "Use base ten without padding. Both odd and even $n$ are included. The primes $p$ and $r$ may coincide.",
+          "hypotheses": "Every integer from twelve onward.",
+          "reviewer": "site-review-hAWdoBQr5UJkWoFuEfHaXNt0gjtm4O8U8cowTWLsFIM",
+          "scope": "The threshold includes twelve. A positive count is equivalent to existence of a pair. For each such pair there is a prime whose reversal gives its second summand. The two primes can be equal.",
+          "source_statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nIs $a(n)\\ge 1$ for every integer $n\\ge12$? Equivalently, must there be primes $p$ and $r$ with\n$$n=p+R(r)?$$\nFor example, $15=2+R(31)$ and $22=11+R(11)$."
+        },
+        "dependencies": "Primality of natural numbers, decimal digits and reversal. Counting uses filtering and indexing of finite lists.",
+        "domains": "Use base ten without padding. Both odd and even $n$ are included. The primes $p$ and $r$ may coincide.",
+        "evidence": {
+          "audit_sha256": "8f29baae0bec0414486cc474d7e231a32d721de82d03833f725be31f92114933",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e32e44f993acac64d41719ffe807a2a88c8bd8faec71574b7ef4b5d8c3222840"
+        },
+        "nonvacuity": "The count at eleven is zero. Twelve admits five and seven in both orders. At fifteen the pair two and thirteen uses the reversal of thirty one.",
+        "preparer": "site-publication-612f49415f9ed76352f870faff97fc154ff53e43",
+        "reviewer": "site-review-hAWdoBQr5UJkWoFuEfHaXNt0gjtm4O8U8cowTWLsFIM",
+        "source_sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07",
+        "target_digest": "42037979920de1c3d8d41f9cb148ea172e61176896f32485dd2c2e92822d7a15"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A391563, revision forty eight, lines five and six, positivity from twelve onwards.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel posed the conjecture in A391563 and gave a least prime version in A393460. The Open Math Agents contributions by azmiozgen and Lenqth state these questions. PhantasticUniverse checked a finite range following the split by gblacher2. The parity split by survexman still depends on further results.",
+        "revision": "612f49415f9ed76352f870faff97fc154ff53e43",
+        "sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07"
+      },
+      "state": "ready",
+      "target_digest": "42037979920de1c3d8d41f9cb148ea172e61176896f32485dd2c2e92822d7a15"
     }
   }
 }
