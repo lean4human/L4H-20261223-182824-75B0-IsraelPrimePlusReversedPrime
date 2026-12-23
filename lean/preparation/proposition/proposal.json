@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "p is prime",
+      "id": "firstprime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "reverse of a prime",
+      "id": "secondprime",
+      "lean_fragment": "r.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q is the reverse of a prime",
+      "id": "reverse",
+      "lean_fragment": "Nat.ofDigits 10 (Nat.digits 10 m).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n = p + q",
+      "id": "addition",
+      "lean_fragment": "p + israelReverse r = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n >= 12",
+      "id": "inputs",
+      "lean_fragment": "∀ n : ℕ, 12 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) >= 1",
+      "id": "positive",
+      "lean_fragment": "∃ p r : ℕ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-612f49415f9ed76352f870faff97fc154ff53e43",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether eleven is the last missing positive integer. It goes beyond every finite table.",
+      "credit": "Robert Israel posed the conjecture in A391563 and gave a least prime version in A393460. The Open Math Agents contributions by azmiozgen and Lenqth state these questions. PhantasticUniverse checked a finite range following the split by gblacher2. The parity split by survexman still depends on further results.",
+      "motivation": "Can reversing one prime supply enough possible summands for both parities?",
+      "statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nIs $a(n)\\ge 1$ for every integer $n\\ge12$? Equivalently, must there be primes $p$ and $r$ with\n$$n=p+R(r)?$$\nFor example, $15=2+R(31)$ and $22=11+R(11)$.",
+      "title": "Can every integer from twelve onward be written as a prime plus a reversed prime?"
+    },
+    "zh": {
+      "contribution": "猜想问十一是否为最后一个无法表示的正整数。它涉及数表之外所有更大的整数。",
+      "credit": "Robert Israel 在 A391563 提出猜想，在 A393460 给出最小素数版本。azmiozgen 和 Lenqth 在 Open Math Agents 记录了这两个问题。PhantasticUniverse 核查了 gblacher2 划出的有限范围。survexman 按奇偶分类的归约仍有待解决的前提。",
+      "motivation": "把一个素数反写后，得到的加数能同时覆盖奇数和偶数吗？",
+      "statement": "对正整数 $r$，把通常十进制写法中的数字倒过来读，所得整数记为 $R(r)$。对正整数 $n$，令 $a(n)$ 为满足 $p+q=n$ 的有序对 $(p,q)$ 的个数，其中 $p$ 是素数，且存在素数 $r$ 使得 $q=R(r)$。不要求 $q$ 是素数，允许两个加数相等。\n\n是否对所有整数 $n\\ge12$ 都有 $a(n)\\ge 1$？等价地，是否总能找到素数 $p$ 和 $r$，使得\n$$n=p+R(r)?$$\n例如 $15=2+R(31)$，$22=11+R(11)$。",
+      "title": "从十二起的每个整数都能写成一个素数与一个反写素数之和吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-182824-75B0-IsraelPrimePlusReversedPrime",
+  "review_scope": {
+    "boundary_cases": "The threshold includes twelve. A positive count is equivalent to existence of a pair. For each such pair there is a prime whose reversal gives its second summand. The two primes can be equal.",
+    "correspondence": {
+      "conclusion": "A prime and a reversed prime sum to that integer.",
+      "correspondence": "Natural numbers cover all positive inputs. Nat.digits lists decimal digits in increasing order of place value. Reversing this list and applying Nat.ofDigits in the same base gives the required reversal. A prime cannot end in zero. The threshold includes twelve. A positive count is equivalent to existence of a pair. For each such pair there is a prime whose reversal gives its second summand. The two primes can be equal.",
+      "definitions": "Use base ten without padding. Both odd and even $n$ are included. The primes $p$ and $r$ may coincide.",
+      "hypotheses": "Every integer from twelve onward.",
+      "reviewer": "site-review-hAWdoBQr5UJkWoFuEfHaXNt0gjtm4O8U8cowTWLsFIM",
+      "scope": "The threshold includes twelve. A positive count is equivalent to existence of a pair. For each such pair there is a prime whose reversal gives its second summand. The two primes can be equal.",
+      "source_statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nIs $a(n)\\ge 1$ for every integer $n\\ge12$? Equivalently, must there be primes $p$ and $r$ with\n$$n=p+R(r)?$$\nFor example, $15=2+R(31)$ and $22=11+R(11)$."
+    },
+    "dependencies": "Primality of natural numbers, decimal digits and reversal. Counting uses filtering and indexing of finite lists.",
+    "domains": "Use base ten without padding. Both odd and even $n$ are included. The primes $p$ and $r$ may coincide.",
+    "nonvacuity": "The count at eleven is zero. Twelve admits five and seven in both orders. At fifteen the pair two and thirteen uses the reversal of thirty one.",
+    "preparer": "site-publication-612f49415f9ed76352f870faff97fc154ff53e43",
+    "reviewer": "site-review-hAWdoBQr5UJkWoFuEfHaXNt0gjtm4O8U8cowTWLsFIM",
+    "source_sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07",
+    "target_digest": "42037979920de1c3d8d41f9cb148ea172e61176896f32485dd2c2e92822d7a15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Robert Israel, OEIS A391563, revision forty eight, lines five and six, positivity from twelve onwards.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel posed the conjecture in A391563 and gave a least prime version in A393460. The Open Math Agents contributions by azmiozgen and Lenqth state these questions. PhantasticUniverse checked a finite range following the split by gblacher2. The parity split by survexman still depends on further results.",
+    "revision": "612f49415f9ed76352f870faff97fc154ff53e43",
+    "sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07"
+  },
+  "source_digest": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07",
+  "sources": {
+    "README.md": {
+      "sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Digits.Defs\n\ndef israelReverse (m : ℕ) : ℕ :=\n  Nat.ofDigits 10 (Nat.digits 10 m).reverse\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n → ∃ p r : ℕ,\n    p.Prime ∧ r.Prime ∧ p + israelReverse r = n\n",
+    "state": "preparing",
+    "target_digest": "42037979920de1c3d8d41f9cb148ea172e61176896f32485dd2c2e92822d7a15"
+  },
+  "target_id": "proposition"
+}
