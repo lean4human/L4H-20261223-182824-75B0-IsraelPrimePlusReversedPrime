@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At twelve the valid pairs are five plus seven and seven plus five. Both second summands have one digit and retain primality under reversal.",
+      "clause": "firstprime",
+      "conclusion": "The source requires p itself to be prime before testing its complement. The independent list excludes zero and one and allows two.",
+      "definitions": "The two primality tests are Nat.Prime. Decimal reversal applies ofDigits in base ten to the reversed little-endian digit list.",
+      "dependencies": "The declaration uses the frozen Mathlib definitions of digits and prime. The representation uses no extra reduction hypothesis or unproved external Lean assertion.",
+      "hypotheses": "The source uses ordinary decimal digits; every prime is positive and has a nonzero units digit because a prime cannot be a positive multiple of ten.",
+      "nonvacuity": "The independent sieve and pair enumeration recovered all linked rows through ten thousand; this verifies examples of the exact statement.",
+      "quantifiers": "For each natural index in the stated domain the scope is the full list of admissible prime first summands or an existential pair.",
+      "scope_and_credit": "Lines five and six of the fixed A391563 entry give the definition and the conjecture under review. Later finite checks and conditional reductions do not settle every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At twelve the valid pairs are five plus seven and seven plus five. Both second summands have one digit and retain primality under reversal.",
+      "clause": "secondprime",
+      "conclusion": "The second summand is required to be the reversal of a prime. For example seventeen arises from seventy-one and thirteen from thirty-one.",
+      "definitions": "The two primality tests are Nat.Prime. Decimal reversal applies ofDigits in base ten to the reversed little-endian digit list.",
+      "dependencies": "The declaration uses the frozen Mathlib definitions of digits and prime. The representation uses no extra reduction hypothesis or unproved external Lean assertion.",
+      "hypotheses": "The source uses ordinary decimal digits; every prime is positive and has a nonzero units digit because a prime cannot be a positive multiple of ten.",
+      "nonvacuity": "The independent sieve and pair enumeration recovered all linked rows through ten thousand; this verifies examples of the exact statement.",
+      "quantifiers": "For each natural index in the stated domain the scope is the full list of admissible prime first summands or an existential pair.",
+      "scope_and_credit": "Lines five and six of the fixed A391563 entry give the definition and the conjecture under review. Later finite checks and conditional reductions do not settle every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At twelve the valid pairs are five plus seven and seven plus five. Both second summands have one digit and retain primality under reversal.",
+      "clause": "reverse",
+      "conclusion": "There is no padding: a positive number not divisible by ten has no digits lost under reflection. Thus reversal is involutive on possible prime reversals.",
+      "definitions": "The two primality tests are Nat.Prime. Decimal reversal applies ofDigits in base ten to the reversed little-endian digit list.",
+      "dependencies": "The declaration uses the frozen Mathlib definitions of digits and prime. The representation uses no extra reduction hypothesis or unproved external Lean assertion.",
+      "hypotheses": "The source uses ordinary decimal digits; every prime is positive and has a nonzero units digit because a prime cannot be a positive multiple of ten.",
+      "nonvacuity": "The independent sieve and pair enumeration recovered all linked rows through ten thousand; this verifies examples of the exact statement.",
+      "quantifiers": "For each natural index in the stated domain the scope is the full list of admissible prime first summands or an existential pair.",
+      "scope_and_credit": "Lines five and six of the fixed A391563 entry give the definition and the conjecture under review. Later finite checks and conditional reductions do not settle every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At twelve the valid pairs are five plus seven and seven plus five. Both second summands have one digit and retain primality under reversal.",
+      "clause": "addition",
+      "conclusion": "For n equal to twenty-two, five plus reversed seventy-one, eleven plus reversed eleven, seventeen plus reversed five, and nineteen plus reversed three all satisfy the equation.",
+      "definitions": "The two primality tests are Nat.Prime. Decimal reversal applies ofDigits in base ten to the reversed little-endian digit list.",
+      "dependencies": "The declaration uses the frozen Mathlib definitions of digits and prime. The representation uses no extra reduction hypothesis or unproved external Lean assertion.",
+      "hypotheses": "The source uses ordinary decimal digits; every prime is positive and has a nonzero units digit because a prime cannot be a positive multiple of ten.",
+      "nonvacuity": "The independent sieve and pair enumeration recovered all linked rows through ten thousand; this verifies examples of the exact statement.",
+      "quantifiers": "For each natural index in the stated domain the scope is the full list of admissible prime first summands or an existential pair.",
+      "scope_and_credit": "Lines five and six of the fixed A391563 entry give the definition and the conjecture under review. Later finite checks and conditional reductions do not settle every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source threshold is twelve inclusive. The confirmed zero at eleven is outside the target, and the two representations at twelve are inside it.",
+      "clause": "inputs",
+      "conclusion": "The lower bound twelve is inclusive on natural n and admits both parities. Eleven lies outside and the direct count at eleven is zero.",
+      "definitions": "The two primality tests are Nat.Prime. Decimal reversal applies ofDigits in base ten to the reversed little-endian digit list.",
+      "dependencies": "The declaration uses the frozen Mathlib definitions of digits and prime. The representation uses no extra reduction hypothesis or unproved external Lean assertion.",
+      "hypotheses": "The source uses ordinary decimal digits; every prime is positive and has a nonzero units digit because a prime cannot be a positive multiple of ten.",
+      "nonvacuity": "The finite calculations provide actual witnesses through ten thousand. They do not establish the unrestricted quantified existence claim.",
+      "quantifiers": "The conclusion quantifies every natural n at least twelve and permits new prime witnesses p and r for each such n.",
+      "scope_and_credit": "Lines five and six of the fixed A391563 entry give the definition and the conjecture under review. Later finite checks and conditional reductions do not settle every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source threshold is twelve inclusive. The confirmed zero at eleven is outside the target, and the two representations at twelve are inside it.",
+      "clause": "positive",
+      "conclusion": "One witnessed pair is precisely nonemptiness of the representation list. The quantified first and second primes can coincide and the target includes no upper bound.",
+      "definitions": "The two primality tests are Nat.Prime. Decimal reversal applies ofDigits in base ten to the reversed little-endian digit list.",
+      "dependencies": "The declaration uses the frozen Mathlib definitions of digits and prime. The representation uses no extra reduction hypothesis or unproved external Lean assertion.",
+      "hypotheses": "The source uses ordinary decimal digits; every prime is positive and has a nonzero units digit because a prime cannot be a positive multiple of ten.",
+      "nonvacuity": "The finite calculations provide actual witnesses through ten thousand. They do not establish the unrestricted quantified existence claim.",
+      "quantifiers": "The conclusion quantifies every natural n at least twelve and permits new prime witnesses p and r for each such n.",
+      "scope_and_credit": "Lines five and six of the fixed A391563 entry give the definition and the conjecture under review. Later finite checks and conditional reductions do not settle every index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e32e44f993acac64d41719ffe807a2a88c8bd8faec71574b7ef4b5d8c3222840",
+  "repository": "lean4human/L4H-20261223-182824-75B0-IsraelPrimePlusReversedPrime",
+  "reviewer_operation": "site-review-hAWdoBQr5UJkWoFuEfHaXNt0gjtm4O8U8cowTWLsFIM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked both primality requirements, the decimal reversal definition, the unbounded natural domain beginning at twelve, and the exact additive existence conclusion against lines five and six. The checked finite and parity reductions are evidence about restricted or conditional cases only.",
+  "source_digest": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07",
+  "target_id": "proposition"
+}
