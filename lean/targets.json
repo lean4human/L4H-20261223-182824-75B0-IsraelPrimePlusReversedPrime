@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-182824-75B0-IsraelPrimePlusReversedPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "42037979920de1c3d8d41f9cb148ea172e61176896f32485dd2c2e92822d7a15",
+      "source": {
+        "revision": "612f49415f9ed76352f870faff97fc154ff53e43",
+        "path": "README.md",
+        "sha256": "8dac85c2b6617b78e38177a7395c77e051b19d7e15646bbb8d92289c1801df07",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A391563, revision forty eight, lines five and six, positivity from twelve onwards.",
+        "prior_credit": "Robert Israel posed the conjecture in A391563 and gave a least prime version in A393460. The Open Math Agents contributions by azmiozgen and Lenqth state these questions. PhantasticUniverse checked a finite range following the split by gblacher2. The parity split by survexman still depends on further results."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nIs $a(n)\\ge 1$ for every integer $n\\ge12$? Equivalently, must there be primes $p$ and $r$ with\n$$n=p+R(r)?$$\nFor example, $15=2+R(31)$ and $22=11+R(11)$.",
+          "title": "Can every integer from twelve onward be written as a prime plus a reversed prime?",
+          "value": "The conjecture asks whether eleven is the last missing positive integer. It goes beyond every finite table."
+        },
+        "zh": {
+          "statement": "对正整数 $r$，把通常十进制写法中的数字倒过来读，所得整数记为 $R(r)$。对正整数 $n$，令 $a(n)$ 为满足 $p+q=n$ 的有序对 $(p,q)$ 的个数，其中 $p$ 是素数，且存在素数 $r$ 使得 $q=R(r)$。不要求 $q$ 是素数，允许两个加数相等。\n\n是否对所有整数 $n\\ge12$ 都有 $a(n)\\ge 1$？等价地，是否总能找到素数 $p$ 和 $r$，使得\n$$n=p+R(r)?$$\n例如 $15=2+R(31)$，$22=11+R(11)$。",
+          "title": "从十二起的每个整数都能写成一个素数与一个反写素数之和吗？",
+          "value": "猜想问十一是否为最后一个无法表示的正整数。它涉及数表之外所有更大的整数。"
+        }
+      }
+    }
+  }
 }
